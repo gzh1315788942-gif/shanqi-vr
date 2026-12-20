@@ -52,7 +52,8 @@ ROOMS.forEach(function(r){ scenes[r.id] = { type:'equirectangular', panorama:r.f
 var viewer = pannellum.viewer('panorama', {
   default: {
     firstScene:'xingyue', sceneFadeDuration:600, autoLoad:true,
-    showControls:true, showZoomCtrl:true, showFullscreenCtrl:true,
+    /* 手机上双指缩放、拖动就够了，Pannellum 自带的缩放/全屏按钮会压住标题，干脆不显示 */
+    showControls:false,
     compass:false, draggable:true, mouseZoom:true,
     autoRotate:-2, autoRotateInactivityDelay:3000,
     /* 原图在全景图的左半边，初始朝向对准原图中心；略微俯视房间，收窄视野减少鱼眼变形；限制上下角度避开拉伸最厉害的天顶/地面 */
