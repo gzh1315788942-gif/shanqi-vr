@@ -39,16 +39,16 @@
 <script src="pannellum.js"></script>
 <script>
 var ROOMS = [
-  { id:'xingyue',  name:'星月滑梯房', file:'panos/pano-01.webp' },
-  { id:'nuanyang', name:'暖阳亲子房', file:'panos/pano-02.webp' },
-  { id:'shanjing', name:'山景影音房', file:'panos/pano-03.webp' },
-  { id:'muse',     name:'暮色套房',   file:'panos/pano-04.webp' },
-  { id:'huike',    name:'会客大厅',   file:'panos/pano-05.webp' },
-  { id:'weizuo',   name:'围坐餐厅',   file:'panos/pano-06.webp' },
-  { id:'chufang',  name:'木色厨房',   file:'panos/pano-07.webp' }
+  { id:'xingyue',  name:'星月滑梯房', file:'panos/pano-01.webp', yaw:-22, pitch:-6 },
+  { id:'nuanyang', name:'暖阳亲子房', file:'panos/pano-02.webp', yaw:-17, pitch:-7 },
+  { id:'shanjing', name:'山景影音房', file:'panos/pano-03.webp', yaw:2,   pitch:-6 },
+  { id:'muse',     name:'暮色套房',   file:'panos/pano-04.webp', yaw:-15, pitch:-3 },
+  { id:'huike',    name:'会客大厅',   file:'panos/pano-05.webp', yaw:18,  pitch:-7 },
+  { id:'weizuo',   name:'围坐餐厅',   file:'panos/pano-06.webp', yaw:-2,  pitch:-5 },
+  { id:'chufang',  name:'木色厨房',   file:'panos/pano-07.webp', yaw:20,  pitch:-4 }
 ];
 var scenes = {};
-ROOMS.forEach(function(r){ scenes[r.id] = { type:'equirectangular', panorama:r.file, title:r.name }; });
+ROOMS.forEach(function(r){ scenes[r.id] = { type:'equirectangular', panorama:r.file, title:r.name, yaw:r.yaw, pitch:r.pitch, hfov:95 }; });
 var viewer = pannellum.viewer('panorama', {
   default: {
     firstScene:'xingyue', sceneFadeDuration:600, autoLoad:true,
@@ -56,8 +56,8 @@ var viewer = pannellum.viewer('panorama', {
     showControls:false,
     compass:false, draggable:true, mouseZoom:true,
     autoRotate:-2, autoRotateInactivityDelay:3000,
-    /* 原图在全景图的左半边，初始朝向对准原图中心；略微俯视房间，收窄视野减少鱼眼变形；限制上下角度避开拉伸最厉害的天顶/地面 */
-    yaw:-80, pitch:-8, hfov:90, minHfov:50, maxHfov:110, minPitch:-55, maxPitch:55
+    /* 真全景图上下收得住，允许看地面和天花板；初始视角每间房单独定 */
+    hfov:95, minHfov:50, maxHfov:110, minPitch:-70, maxPitch:70
   },
   scenes: scenes
 });
