@@ -23,6 +23,8 @@
   #loading.hide { opacity:0; pointer-events:none; }
   #loading .spin { width:28px; height:28px; border:3px solid rgba(255,255,255,.25); border-top-color:#fff; border-radius:50%; margin:0 auto 14px; animation:spin 1s linear infinite; }
   @keyframes spin { to { transform:rotate(360deg); } }
+  /* Pannellum 自带的缩放/全屏按钮默认在左上角，会压住标题；挪到标题下方 */
+  .pnlm-controls-container { top: 88px !important; }
 </style>
 </head>
 <body>
@@ -52,7 +54,9 @@ var viewer = pannellum.viewer('panorama', {
     firstScene:'xingyue', sceneFadeDuration:600, autoLoad:true,
     showControls:true, showZoomCtrl:true, showFullscreenCtrl:true,
     compass:false, draggable:true, mouseZoom:true,
-    autoRotate:-2, autoRotateInactivityDelay:3000
+    autoRotate:-2, autoRotateInactivityDelay:3000,
+    /* 原图在全景图的左半边，初始朝向对准原图中心；略微俯视房间，收窄视野减少鱼眼变形；限制上下角度避开拉伸最厉害的天顶/地面 */
+    yaw:-80, pitch:-8, hfov:90, minHfov:50, maxHfov:110, minPitch:-55, maxPitch:55
   },
   scenes: scenes
 });
